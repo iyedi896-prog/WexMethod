@@ -1,0 +1,135 @@
+const videoInput = document.getElementById("videoInput");
+const selectBtn = document.getElementById("selectBtn");
+const processBtn = document.getElementById("processBtn");
+const saveBtn = document.getElementById("saveBtn");
+
+const preview = document.getElementById("preview");
+const fileInfo = document.getElementById("fileInfo");
+const progressBar = document.getElementById("progressBar");
+const statusText = document.getElementById("status");
+
+let selectedVideo = null;
+let processedVideo = null;
+
+
+// Select video
+selectBtn.addEventListener("click", () => {
+    videoInput.click();
+});
+
+
+// When video is selected
+videoInput.addEventListener("change", () => {
+
+    const file = videoInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    // Check MP4
+    if (file.type !== "video/mp4") {
+        alert("Please select an MP4 video.");
+        videoInput.value = "";
+        return;
+    }
+
+    selectedVideo = file;
+
+    fileInfo.textContent =
+        "Selected: " + file.name;
+
+    // Create preview
+    const videoURL = URL.createObjectURL(file);
+
+    preview.src = videoURL;
+    preview.style.display = "block";
+
+    statusText.textContent =
+        "Video ready for WEXO processing.";
+
+    progressBar.style.width = "0%";
+
+    saveBtn.style.display = "none";
+});
+
+
+// Process
+processBtn.addEventListener("click", () => {
+
+    if (!selectedVideo) {
+        alert("Please select an MP4 video first.");
+        return;
+    }
+
+    progressBar.style.width = "0%";
+
+    statusText.textContent =
+        "WEXO Method is processing...";
+
+    processBtn.disabled = true;
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+
+        progress += 5;
+
+        progressBar.style.width =
+            progress + "%";
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+
+            /*
+             * IMPORTANT:
+             * This first version does not actually
+             * re-encode the video.
+             *
+             * It simply prepares the selected file
+             * for saving.
+             */
+
+            processedVideo = selectedVideo;
+
+            statusText.textContent =
+                "Processing complete.";
+
+            saveBtn.style.display = "block";
+
+            processBtn.disabled = false;
+        }
+
+    }, 120);
+
+});
+
+
+// Save
+saveBtn.addEventListener("click", () => {
+
+    if (!processedVideo) {
+        alert("Process a video first.");
+        return;
+    }
+
+    const url =
+        URL.createObjectURL(processedVideo);
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        "WEXO_Method_" + processedVideo.name;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+});

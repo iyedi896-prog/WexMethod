@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #05030a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    animation: move 10s infinite alternate ease-in-out;
+}
+
+.orb1 {
+    background: #8a2be2;
+    top: -100px;
+    left: -100px;
+}
+
+.orb2 {
+    background: #4b0082;
+    right: -100px;
+    top: 30%;
+    animation-delay: 2s;
+}
+
+.orb3 {
+    background: #b000ff;
+    bottom: -150px;
+    left: 35%;
+    animation-delay: 4s;
+}
+
+@keyframes move {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(100px, 80px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-80px, -50px) scale(0.9);
+    }
+}
+
+/* Main */
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Logo */
+
+.logo {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: #b45cff;
+}
+
+.welcome {
+    margin-top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #aaa;
+}
+
+/* Card */
+
+.card {
+    margin-top: 35px;
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+.upload-icon {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8a2be2, #d000ff);
+    font-size: 35px;
+    box-shadow: 0 0 35px rgba(170, 0, 255, 0.5);
+}
+
+.card h2 {
+    margin-top: 20px;
+}
+
+.card p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+/* Buttons */
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.select-btn {
+    background: #25202d;
+    border: 1px solid #8a2be2;
+}
+
+.process-btn {
+    background: linear-gradient(90deg, #7b2cff, #c000ff);
+    box-shadow: 0 0 25px rgba(170, 0, 255, 0.35);
+}
+
+.save-btn {
+    background: #17131d;
+    border: 1px solid #555;
+}
+
+/* File */
+
+.file-info {
+    margin-top: 15px;
+    color: #c88aff;
+    word-break: break-word;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+/* Progress */
+
+.progress-container {
+    height: 8px;
+    margin-top: 25px;
+    background: #17131d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #7b2cff, #d000ff);
+    transition: width 0.2s;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 30px;
+    color: #666;
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 15px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+}

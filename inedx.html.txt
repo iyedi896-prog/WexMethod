@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEXO Method</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="background">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <main class="container">
+
+        <div class="logo">WEXO <span>METHOD</span></div>
+
+        <p class="welcome">Welcome to WEXO Method</p>
+        <p class="subtitle">High quality video processing</p>
+
+        <section class="card">
+
+            <div class="upload-icon">↑</div>
+
+            <h2>Select MP4 Video</h2>
+            <p>Choose a video from your device</p>
+
+            <input
+                type="file"
+                id="videoInput"
+                accept="video/mp4"
+                hidden
+            >
+
+            <button class="select-btn" id="selectBtn">
+                Select Video
+            </button>
+
+            <div id="fileInfo" class="file-info"></div>
+
+            <video id="preview" controls></video>
+
+            <button class="process-btn" id="processBtn">
+                ⚡ WEXO PROCESS
+            </button>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p id="status">Waiting for video...</p>
+
+            <button class="save-btn" id="saveBtn">
+                💾 Save Video
+            </button>
+
+        </section>
+
+        <footer>
+            WEXO METHOD © 2026
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
